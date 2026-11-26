@@ -62,5 +62,8 @@ One machine: Windows, RTX 5090, ONNX Runtime 1.24.2, TensorRT 10.15.
   value 2931, the same within noise as without the options.
 
 Not tested: Linux (the plugin library builds and runs on Linux with TensorRT 10, but lc0 with it has not been
-built or run there), GPUs other than the RTX 5090 (the library contains code for sm_80, 86, 89, 90 and 120),
-several GPUs, tournament games with `cuda_graph`. `cuda_graph` is not supported with `steps` > 1.
+built or run there), GPUs other than the RTX 5090, several GPUs, tournament games with `cuda_graph`. `cuda_graph` is
+not supported with `steps` > 1.
+
+The release's Windows library is built with CUDA 12.9 (it needs a driver that supports CUDA 12.9) and contains code for
+sm_80, 86, 89, 90, 100, 103, 120 and 121, plus PTX that the driver compiles for any other architecture from sm_80 up.
