@@ -35,7 +35,24 @@ https://github.com/lepned/Ceres/tree/main/src/Ceres.Chess/NNEvaluators/Base/Tens
 
 meson options: `-Donnx=true -Donnx_libdir=<ORT>/runtimes/win-x64/native
 -Donnx_include=<ORT>/buildTransitive/native/include`. Put ONNX Runtime's DLLs (`onnxruntime.dll`,
-`onnxruntime_providers_shared.dll`, `_cuda.dll`, `_tensorrt.dll`) next to `lc0.exe` and the TensorRT 10 DLLs on `PATH`.
+`onnxruntime_providers_shared.dll`, `_cuda.dll`, `_tensorrt.dll`) next to `lc0.exe`.
+
+NVIDIA DLLs needed at run time, next to `lc0.exe` or on `PATH` (the same list as for upstream's `onnx-trt` package;
+checked by removing them one at a time):
+
+- CUDA 12: `cudart64_12.dll`, `cublas64_12.dll`, `cublasLt64_12.dll`, `cufft64_11.dll`
+- cuDNN 9: `cudnn64_9.dll`, `cudnn_graph64_9.dll`. ONNX Runtime's providers import cuDNN, although this net does not
+  use it.
+- TensorRT 10: `nvinfer_10.dll`, `nvonnxparser_10.dll` and the builder resource DLL for the GPU. TensorRT 10.15 has one
+  per architecture in its `bin` folder (`nvinfer_builder_resource_sm120_10.dll` for an RTX 5090; it is needed when an
+  engine is built, not when a cached engine is loaded).
+
+The Visual C++ 2015-2022 x64 runtime is needed as well.
+
+Options can be put in an `lc0.config` file next to `lc0.exe`, but lc0 reads that file only when it runs as a UCI
+engine: `backendbench` and `benchmark` need the options on the command line. A relative `--weights` path is resolved
+against the working directory; a bare `trt_plugins` file name is found next to `lc0.exe`, and the engine cache
+`trt_cache` is created there.
 
 ### Linux
 
